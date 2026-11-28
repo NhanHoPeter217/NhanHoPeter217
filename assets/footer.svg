@@ -9,5 +9,5 @@
   </defs>
   <rect x="200" y="40" width="800" height="1.5" fill="#243049"/>
   <rect class="scan" x="480" y="39" width="240" height="3.5" rx="2" fill="url(#line)"/>
-  <text x="600" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#8B98B0">thanks for stopping by  <tspan fill="#22D3EE">·</tspan>  let's build something people enjoy</text>
+  <text x="600" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#8B98B0">thanks for stopping by  <tspan fill="#22D3EE">·</tspan>  let's connect if we could build something special.</text>
 </svg>

@@ -4,7 +4,7 @@
 Runs in GitHub Actions with the built-in GITHUB_TOKEN (no personal token needed),
 so the card never hits the shared rate limits that break hosted stats widgets.
 Local run:  GITHUB_TOKEN=$(gh auth token) python3 scripts/build_stats.py
-Stdlib only — no pip install step.
+Stdlib only - no pip install step.
 """
 from __future__ import annotations
 

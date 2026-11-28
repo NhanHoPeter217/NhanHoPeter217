@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Ho Nhan (Peter): Software Engineer. Backend: Spring Boot, Kafka, event sourcing. Frontend: Next.js, React, TypeScript. Mobile: Kotlin, SwiftUI. Design: UI/UX." />
+<img src="./assets/header.svg" width="100%" alt="Ho Nhan (Peter): Software Engineer. Backend: Spring Boot, Kafka, event sourcing. Frontend: Next.js, React, TypeScript. Mobile: Kotlin. PeNet architecture: Next.js, Spring Boot, Redis, PostgreSQL, Kafka. Design: UI/UX." />
 
 <br/>
 
@@ -10,7 +10,7 @@
 
 ## 💫 About me
 
-I have a great passion for software engineering — I want to create **unique products that genuinely benefit their users**. I enjoy the whole journey: designing the experience, building the system behind it, and shipping it.
+I have a great passion for software engineering - I want to create **unique products that genuinely benefit their users**. I enjoy the whole journey: designing the experience, building the system behind it, and shipping it.
 
 ```ts
 const peter = {
@@ -29,7 +29,7 @@ const peter = {
 <table>
   <tr>
     <td><b>Languages</b></td>
-    <td><img src="https://skillicons.dev/icons?i=java,kotlin,ts,js,python,cpp,swift&theme=dark" alt="Java, Kotlin, TypeScript, JavaScript, Python, C++, Swift" /></td>
+    <td><img src="https://skillicons.dev/icons?i=java,kotlin,ts,js,python,cpp&theme=dark" alt="Java, Kotlin, TypeScript, JavaScript, Python, C++" /></td>
   </tr>
   <tr>
     <td><b>Backend &amp; data</b></td>
@@ -57,7 +57,7 @@ const peter = {
 | [**VOU**](https://github.com/NhanHoPeter217/vou-backend) | Microservices backend for a brand-marketing platform with **real-time games** (team project) | Java · Spring · Kafka · Redis · MongoDB · AWS |
 | [**Car Inspection**](https://github.com/NhanHoPeter217/car-inspection) · [demo](https://car-inspection-murex.vercel.app/) | App for inspectors to report and track car inspection results | TypeScript |
 | [**Validation Framework**](https://github.com/NhanHoPeter217/validation-framework) | Modular, extensible JavaScript validation framework | TypeScript |
-| [**Ads Management**](https://github.com/NhanHoPeter217/PTUDW-FinalProject-AdsManagement) | Web suite for managing city billboards — citizen-facing map plus management portals | JavaScript · Node.js |
+| [**Ads Management**](https://github.com/NhanHoPeter217/PTUDW-FinalProject-AdsManagement) | Web suite for managing city billboards - citizen-facing map plus management portals | JavaScript · Node.js |
 | [**dinhgiaxe AI Assistant**](https://github.com/NhanHoPeter217/dinhgiaxe-ai-assistant) | Conversational assistant for car valuation | Python · Rasa |
 
 ## 📈 GitHub activity
@@ -71,8 +71,6 @@ const peter = {
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NhanHoPeter217/NhanHoPeter217/output/snake-light.svg" />
   <img src="https://raw.githubusercontent.com/NhanHoPeter217/NhanHoPeter217/output/snake-dark.svg" width="100%" alt="Snake eating my contribution graph" />
 </picture>
-
-<sub>Stats card and snake are regenerated daily by <a href="./.github/workflows/profile.yml">GitHub Actions</a> — no third-party stats servers.</sub>
 
 <img src="./assets/footer.svg" width="100%" alt="Thanks for stopping by" />
 

@@ -23,40 +23,34 @@ TAGLINE = "aka Peter  ·  Software Engineer"
 TYPING = [
     "backend → Spring Boot · Kafka · event sourcing",
     "frontend → Next.js · React · TypeScript",
-    "mobile → Kotlin · SwiftUI",
+    "mobile → Kotlin",
     "design → UI/UX & visual craft",
 ]
 CYCLE = 4.0 * len(TYPING)  # seconds for a full loop of all lines
 
-# ── architecture diagram (right side) ─────────────────────────────────────
-NW, NH = 96, 32
-COLS = [660, 796, 932, 1068]
-NODES = {
-    "client": (COLS[0], 170),
-    "gateway": (COLS[1], 170),
-    "auth-svc": (COLS[2], 104),
-    "feed-svc": (COLS[2], 170),
-    "chat-svc": (COLS[2], 236),
-    "kafka": (COLS[3], 136),
-    "postgres": (COLS[3], 214),
-}
-EDGES = [
-    ("client", "gateway", CYAN),
-    ("gateway", "auth-svc", VIOLET),
-    ("gateway", "feed-svc", VIOLET),
-    ("gateway", "chat-svc", VIOLET),
-    ("auth-svc", "postgres", PINK),
-    ("feed-svc", "kafka", CYAN),
-    ("chat-svc", "kafka", CYAN),
-    ("feed-svc", "postgres", PINK),
+# ── architecture diagram (right side): PeNet's real architecture ───────────
+# Source: github.com/NhanHoPeter217/penet-social-network README "Architecture"
+# Next.js frontend -> Spring Boot backend (4 modules) -> Redis / PostgreSQL / Kafka
+NH = 30
+FRONT = ("next.js", 660, 175, 104)                # label, x, center y, width
+BACK = (808, 80, 208, 194)                        # x, y, w, h of the Spring Boot box
+MODULES = {"auth": 130, "content": 168, "relationship": 206, "interaction": 244}
+MX, MW = 824, 176
+INFRA = {"redis": (110, PINK), "postgres": (175, CYAN), "kafka": (240, GREEN)}
+IX, IW = 1060, 100
+EDGES = [  # (module, infra)
+    ("auth", "redis"),
+    ("content", "postgres"),
+    ("relationship", "postgres"),
+    ("interaction", "postgres"),
+    ("content", "kafka"),
+    ("interaction", "kafka"),
 ]
 
 
-def edge_path(a, b):
-    (x1, y1), (x2, y2) = NODES[a], NODES[b]
-    sx, ex = x1 + NW, x2
-    mx = (sx + ex) / 2
-    return f"M{sx},{y1} C{mx},{y1} {mx},{y2} {ex},{y2}"
+def curve(x1, y1, x2, y2):
+    mx = (x1 + x2) / 2
+    return f"M{x1},{y1} C{mx},{y1} {mx},{y2} {x2},{y2}"
 
 
 def typing_lines():
@@ -95,31 +89,51 @@ def typing_lines():
     return "".join(out)
 
 
+def node(x, y, w, label, accent):
+    return (
+        f'<g><rect x="{x}" y="{y - NH / 2}" width="{w}" height="{NH}" rx="8" '
+        f'fill="#111827" stroke="{accent}" stroke-opacity="0.75"/>'
+        f'<circle cx="{x + 12}" cy="{y}" r="3" fill="{accent}"/>'
+        f'<text x="{x + 22}" y="{y + 4.5}" font-family="{MONO}" font-size="12.5" fill="{TEXT}">{label}</text></g>'
+    )
+
+
+def wire(i, d, color):
+    dur = 2.2 + (i % 3) * 0.5
+    return (
+        f'<path id="e{i}" d="{d}" fill="none" stroke="{color}" stroke-opacity="0.28" stroke-width="1.5"/>'
+        f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.5" class="flow" style="animation-duration:{dur}s"/>'
+        f'<circle r="3.2" fill="{color}"><animateMotion dur="{dur}s" begin="-{i * 0.35}s" repeatCount="indefinite">'
+        f'<mpath href="#e{i}"/></animateMotion></circle>'
+    )
+
+
 def diagram():
-    parts = []
-    for i, (a, b, color) in enumerate(EDGES):
-        d = edge_path(a, b)
-        dur = 2.2 + (i % 3) * 0.5
-        parts.append(
-            f'<path id="e{i}" d="{d}" fill="none" stroke="{color}" stroke-opacity="0.28" stroke-width="1.5"/>'
-            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.5" class="flow" style="animation-duration:{dur}s"/>'
-            f'<circle r="3.2" fill="{color}"><animateMotion dur="{dur}s" begin="-{i * 0.35}s" repeatCount="indefinite">'
-            f'<mpath href="#e{i}"/></animateMotion></circle>'
-        )
-    for name, (x, y) in NODES.items():
-        accent = CYAN if name in ("client", "kafka") else PINK if name == "postgres" else VIOLET
-        parts.append(
-            f'<g class="node"><rect x="{x}" y="{y - NH / 2}" width="{NW}" height="{NH}" rx="8" '
-            f'fill="#111827" stroke="{accent}" stroke-opacity="0.75"/>'
-            f'<circle cx="{x + 12}" cy="{y}" r="3" fill="{accent}"/>'
-            f'<text x="{x + 22}" y="{y + 4.5}" font-family="{MONO}" font-size="12.5" fill="{TEXT}">{name}</text></g>'
-        )
+    label, fx, fy, fw = FRONT
+    bx, by, bw, bh = BACK
+    parts = [
+        # Spring Boot container
+        f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="#0E1424" stroke="{VIOLET}" '
+        f'stroke-opacity="0.55" stroke-dasharray="4 4"/>',
+        f'<text x="{bx + 16}" y="{by + 22}" font-family="{MONO}" font-size="12" fill="{VIOLET}">spring boot</text>',
+        # frontend -> backend over REST
+        wire(0, f"M{fx + fw},{fy} L{bx},{fy}", CYAN),
+        f'<text x="{(fx + fw + bx) / 2}" y="{fy - 8}" text-anchor="middle" font-family="{MONO}" font-size="10" fill="{MUTED}">REST</text>',
+    ]
+    for i, (mod, infra) in enumerate(EDGES, start=1):
+        iy, color = INFRA[infra]
+        parts.append(wire(i, curve(MX + MW, MODULES[mod], IX, iy), color))
+    parts.append(node(fx, fy, fw, label, CYAN))
+    for mod, y in MODULES.items():
+        parts.append(node(MX, y, MW, mod, VIOLET))
+    for name, (y, color) in INFRA.items():
+        parts.append(node(IX, y, IW, name, color))
     return "\n    ".join(parts)
 
 
 def header():
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="{NAME} — {TAGLINE}">
-  <title>{NAME} — {TAGLINE}</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="{NAME} - {TAGLINE}">
+  <title>{NAME} - {TAGLINE}</title>
   <defs>
     <linearGradient id="name" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="{VIOLET}"/><stop offset="0.55" stop-color="{CYAN}"/><stop offset="1" stop-color="{PINK}"/>
@@ -160,9 +174,9 @@ def header():
   <circle cx="69" cy="296" r="5" fill="{GREEN}"/>
   <text x="84" y="301" font-family="{SANS}" font-size="15" fill="{MUTED}">Ho Chi Minh City, Vietnam  ·  open to interesting problems</text>
 
-  <text x="660" y="62" font-family="{MONO}" font-size="13" fill="{MUTED}">// how I think: systems that talk in events</text>
+  <text x="660" y="62" font-family="{MONO}" font-size="13" fill="{MUTED}">// PeNet - my event-sourced social network</text>
     {diagram()}
-  <text x="660" y="298" font-family="{MONO}" font-size="13" fill="{MUTED}">event-driven · observable · shipped</text>
+  <text x="660" y="298" font-family="{MONO}" font-size="13" fill="{MUTED}">event-sourced · context-aware · cache-friendly</text>
 </svg>
 """
 
@@ -179,7 +193,7 @@ def footer():
   </defs>
   <rect x="200" y="40" width="800" height="1.5" fill="{BORDER}"/>
   <rect class="scan" x="480" y="39" width="240" height="3.5" rx="2" fill="url(#line)"/>
-  <text x="600" y="86" text-anchor="middle" font-family="{MONO}" font-size="16" fill="{MUTED}">thanks for stopping by  <tspan fill="{CYAN}">·</tspan>  let's build something people enjoy</text>
+  <text x="600" y="86" text-anchor="middle" font-family="{MONO}" font-size="16" fill="{MUTED}">thanks for stopping by  <tspan fill="{CYAN}">·</tspan>  let's connect if we could build something special.</text>
 </svg>
 """
 
